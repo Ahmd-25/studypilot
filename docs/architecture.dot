@@ -1,0 +1,43 @@
+digraph StudyPilot {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.3, ranksep=0.35, bgcolor="white", size="7.4,5.6"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef2f7", color="#4a6785", margin="0.18,0.12"];
+  edge  [fontname="Helvetica", fontsize=10, color="#4a6785"];
+
+  student [label="Student\ngoal in plain language", fillcolor="#d8e6f3"];
+
+  agent [label="AGENT LOOP   agent.py\n\n1 PERCEIVE  goal + memory\n2 PLAN      LLM picks action\n3 ACT       tool call, typed args\n4 OBSERVE   validated result\n5 MEMORY    turn + state\n6 STOP      answer / step limit", fillcolor="#f6e3c5"];
+
+  llm [label="LLM provider\nOpenAI | Groq\nOllama | scripted", fillcolor="#d8e6f3"];
+
+  subgraph cluster_tools {
+    label="Tools   studypilot/tools/"; style="rounded,dashed"; color="#7a8fa6"; fontsize=11;
+    search [label="search_course_material\ncustom, RAG"];
+    plan_t [label="make_study_plan\ncustom"];
+    grade  [label="grade_calculator\ncustom"];
+    save   [label="save_study_plan\ncustom, asks first", fillcolor="#f9dcdc"];
+    web    [label="web_search\nLangChain built-in"];
+  }
+
+  subgraph cluster_rag {
+    label="RAG   studypilot/rag/"; style="rounded,dashed"; color="#7a8fa6"; fontsize=11;
+    loader [label="loader\n15 PDFs -> clean\nchunk 800 / 100"];
+    embed  [label="embeddings\nopenai | st | hashing"];
+    chroma [label="Chroma\nvector store", fillcolor="#dfeede"];
+    retr   [label="retriever\ntop 4 + sources"];
+    loader -> embed -> chroma -> retr;
+  }
+
+  subgraph cluster_mcp {
+    label="MCP over stdio"; style="rounded,dashed"; color="#7a8fa6"; fontsize=11;
+    mcp_client [label="MCP client\nsession on a thread"];
+    mcp_server [label="MCP server\nmake_study_plan\ngrade_calculator", fillcolor="#e7e0f3"];
+    mcp_client -> mcp_server [dir=both, label="list / call"];
+  }
+
+  student -> agent;
+  agent -> llm [dir=both, label="prompt + schemas / tool_calls"];
+  agent -> search [label="local tools"];
+  agent -> mcp_client [label="mcp_* tools"];
+  search -> retr;
+  agent -> student [label="answer + sources", style=dashed, constraint=false];
+}

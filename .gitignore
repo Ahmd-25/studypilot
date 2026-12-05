@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+chroma_db/
+runs/
+saved_plans/
+.pytest_cache/
+.DS_Store

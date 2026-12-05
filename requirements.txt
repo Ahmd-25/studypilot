@@ -1,0 +1,11 @@
+langchain==1.4.10
+langchain-core==1.7.7
+langchain-community==0.4.2
+langchain-openai==1.7.4
+chromadb==1.5.9
+mcp==1.30.0
+pypdf==7.1.0
+python-dotenv==1.2.4
+PyYAML==6.0.4
+ddgs==9.16.1
+pytest==9.2.0
