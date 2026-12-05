@@ -130,6 +130,18 @@ run during the demo.
 room for a correction without allowing a loop; the limit is enforced in the loop,
 not by the model's good will.
 
+## Publishing to GitHub
+
+The project is already a git repository with one commit. To publish it:
+
+```bash
+git remote add origin https://github.com/<your-user>/<repo>.git
+git push -u origin main
+```
+
+`.env`, `chroma_db/`, `runs/` and `saved_plans/` are git-ignored, so no key and no
+local index ever goes up.
+
 ## Evaluation
 
 `python eval/run_eval.py --write` runs 15 tasks and scores tool choice,
